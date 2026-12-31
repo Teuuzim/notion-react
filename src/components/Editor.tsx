@@ -58,15 +58,18 @@ export function Editor() {
             return currentLineText === "/";
           }}
         >
-          <button className="flex items-center gap-2 p-1 rounded min-w-[200px] hover:bg-zinc-600">
+          <button
+            className="flex items-center gap-2 p-1 rounded min-w-[200px] hover:bg-zinc-600"
+            onClick={() => editor.chain().focus().setParagraph().run()}
+          >
             <img
-              src="http://www.notion.so/images/blocks/text/en-US.png"
+              src="https://www.notion.so/images/blocks/text/en-US.png"
               alt="Text"
-              className="w-12 bnorder border-zinc-600 rounded "
+              className="w-12 border border-zinc-600 rounded "
             />
             <div className="flex flex-col text-left">
               <span className="text-sm">Text</span>
-              <span className="text-xm text-zinc-400">
+              <span className="text-xs text-zinc-400">
                 Just start writing with plain text.
               </span>
             </div>
@@ -79,13 +82,13 @@ export function Editor() {
             }
           >
             <img
-              src="http://www.notion.so/images/blocks/header.57a7576a.png"
+              src="https://www.notion.so/images/blocks/header.57a7576a.png"
               alt="Heading"
-              className="w-12 bnorder border-zinc-600 rounded "
+              className="w-12 border border-zinc-600 rounded "
             />
             <div className="flex flex-col text-left">
               <span className="text-sm">Heading 1</span>
-              <span className="text-xm text-zinc-400">Big section heading.</span>
+              <span className="text-xs text-zinc-400">Big section heading.</span>
             </div>
           </button>
         </FloatingMenu>
@@ -115,10 +118,12 @@ export function Editor() {
           </BubbleButton>
           <ToggleGroup.Root
             type="multiple"
+            aria-label="Text formatting"
             className="flex items-center space-x-1"
           >
             <ToggleGroup.Item
               value="bold"
+              aria-label="Bold"
               onClick={() => editor.chain().focus().toggleBold().run()}
               className={`${
                 editor.isActive("bold") ? "bg-zinc-600" : ""
@@ -128,6 +133,7 @@ export function Editor() {
             </ToggleGroup.Item>
             <ToggleGroup.Item
               value="italic"
+              aria-label="Italic"
               onClick={() => editor.chain().focus().toggleItalic().run()}
               className={`${
                 editor.isActive("italic") ? "bg-zinc-600" : ""
@@ -137,6 +143,7 @@ export function Editor() {
             </ToggleGroup.Item>
             <ToggleGroup.Item
               value="strike"
+              aria-label="Strikethrough"
               onClick={() => editor.chain().focus().toggleStrike().run()}
               className={`${
                 editor.isActive("strike") ? "bg-zinc-600" : ""
@@ -146,6 +153,7 @@ export function Editor() {
             </ToggleGroup.Item>
             <ToggleGroup.Item
               value="code"
+              aria-label="Inline code"
               onClick={() => editor.chain().focus().toggleCode().run()}
               className={`${
                 editor.isActive("code") ? "bg-zinc-600" : ""
